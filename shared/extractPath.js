@@ -1,7 +1,7 @@
 /**
  * Extrait le chemin (path) d'une URL, quel que soit le domaine collé.
  * Partagé entre le scraper (src/) et l'app web (web/), via shared/animePath.js.
- * Ex: "https://voir-anime.to/anime/wandance/" -> "/anime/wandance/"
+ * Ex: "https://voiranime.cx/anime/wandance/" -> "/anime/wandance/"
  * Ex: "/anime/wandance/" (déjà un chemin) -> "/anime/wandance/"
  */
 export function extractPath(input) {

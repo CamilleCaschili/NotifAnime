@@ -305,7 +305,7 @@ export default async function scrapeEpisodes() {
       await updateAnime(anime.id, patch);
     } catch (err) {
       console.error(`❌ Échec du scraping de ${pageUrl}: ${err.message}`);
-      errors.push({ url: pageUrl, message: err.message });
+      errors.push({ url: pageUrl, message: err.message, status: err.response?.status });
     }
 
     if (i < animes.length - 1) {
@@ -323,7 +323,16 @@ export default async function scrapeEpisodes() {
   }
   console.log(`📨 ${notificationsSent} notification(s) Discord envoyée(s).`);
 
-  await checkScraperHealth({ allFailed: errors.length === animes.length, redirectedHost });
+  const allFailed = errors.length === animes.length;
+  await checkScraperHealth({ allFailed, redirectedHost });
+
+  // Tout a échoué, et pas seulement à cause de liens cassés (404) : voiranime
+  // est injoignable ou a changé de domaine. On marque le run en échec pour que
+  // GitHub prévienne par email, même sans ADMIN_WEBHOOK_URL.
+  if (allFailed && errors.some((e) => e.status !== 404)) {
+    console.error(`❌ voiranime injoignable (${BASE}) : run marqué en échec. Vérifie le domaine et BASE_URL.`);
+    process.exitCode = 1;
+  }
 
   return newEpisodesTotal;
 }

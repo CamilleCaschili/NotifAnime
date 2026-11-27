@@ -7,7 +7,7 @@ const MAX_PATH_LENGTH = 200;
 /**
  * Transforme ce que l'utilisateur colle en chemin de série voiranime, ou null si
  * ce n'est pas une page de série.
- * - "https://voir-anime.to/anime/wandance/" -> "/anime/wandance/"
+ * - "https://voiranime.cx/anime/wandance/" -> "/anime/wandance/"
  * - un lien d'épisode "…/anime/wandance/wandance-01-vostfr/" -> "/anime/wandance/"
  * - un lien d'un autre site (ex: MyAnimeList) -> null
  */

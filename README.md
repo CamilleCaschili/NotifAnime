@@ -54,7 +54,7 @@ existe, donc qu'on puisse déjà se connecter au site.
   - garde `SUPABASE_URL` ;
   - optionnel : `BASE_URL` (même valeur que le secret GitHub). C'est l'adresse
     de voiranime affichée sur le site (exemples, astuce DNS) ; par défaut
-    `https://voir-anime.to` ;
+    `https://voiranime.cx` ;
   - supprime `SUPABASE_SERVICE_KEY`, `APP_USERNAME` et `APP_PASSWORD` : le site
     ne s'en sert plus.
 - **GitHub** (Settings > Secrets and variables > Actions) : ajoute
@@ -89,7 +89,7 @@ sur **Tester** à côté du salon, puis lance le workflow à la main (onglet
    `supabase/schema.sql` dans **SQL Editor**.
 2. Configure la connexion Discord (étapes 1 et 2 ci-dessus).
 3. **GitHub Actions** : secrets `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (clé
-   `service_role`, ⚠️ pas `anon`), `BASE_URL` (ex: `https://voir-anime.to`) et,
+   `service_role`, ⚠️ pas `anon`), `BASE_URL` (ex: `https://voiranime.cx`) et,
    en option, `ADMIN_WEBHOOK_URL`. Le workflow `.github/workflows/scrape.yml`
    tourne toutes les 6 h et peut être lancé à la main (`workflow_dispatch`).
 4. **Vercel** : importe le repo avec **Root Directory = `web`**, variables
@@ -122,7 +122,10 @@ npm run dev            # http://localhost:3000
 - **Changement de domaine voiranime** : les épisodes sont identifiés par leur
   chemin (sans domaine), donc rien n'est renvoyé. Mets à jour `BASE_URL`
   (secret GitHub, et variable Vercel si tu l'as définie) ; une alerte part sur `ADMIN_WEBHOOK_URL` si voiranime redirige
-  ailleurs ou si toutes les séries échouent 2 runs d'affilée.
+  ailleurs ou si toutes les séries échouent 2 runs d'affilée. Le run GitHub
+  passe aussi en échec dès que voiranime est injoignable : GitHub t'envoie un
+  email, même sans `ADMIN_WEBHOOK_URL`. Pour trouver la nouvelle adresse, le
+  compte X officiel [@voiranime](https://x.com/voiranime) l'annonce en général.
 - **Limites par compte** : 100 séries et 5 salons (définies dans
   `supabase/schema.sql` et `web/lib/notices.js`).
 - **Suppression de compte** : depuis le tableau de bord ; abonnements et salons
